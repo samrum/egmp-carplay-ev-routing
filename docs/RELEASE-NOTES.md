@@ -1,3 +1,35 @@
+# v0.5.2 — Experimental
+
+- Add Hyundai Ioniq 6 (`CEEV`) to the shared signed package.
+- Bundle estimated 53 and 77.4 kWh Ioniq 6 profiles with an Ioniq 6-specific charging curve and consumption model.
+- Keep the existing HMG-API map, hook and native-library compatibility checks mandatory and fail-closed.
+- Add 53 kWh manual selection and off-car package-engine coverage for CEEV selection, update and removal.
+- Treat Ioniq 6 numerical accuracy as unvalidated. Incorrect values may change Apple Maps estimates and charging-stop choices; the mod does not control vehicle charging or the BMS.
+
+# v0.5.1 — Experimental
+
+- Accept Ioniq 5 (`NEEV23`, `NEEV`) and EV6 (`CVEV`) by model family without restricting region or firmware version.
+- Retain the resolving HMG-API map, required hook points and both exact native-library hashes as mandatory fail-closed compatibility checks.
+- Add checked-in Ioniq 5 profiles for 58, 72.6, 77.4 and 84 kWh and EV6 profiles for 58, 77.4 and 84 kWh, generated once from the existing 77.4 kWh model.
+- Read `BMS_EVENERGYCAPA` at runtime to select an exact prepared capacity profile. No profile scaling occurs on the head unit; unavailable, invalid or unlisted values cause a retry without sending EV status.
+- Broader installation compatibility and capacity selection do not establish calibration accuracy on every vehicle.
+- Reject other model families, including Ioniq 6 (`CEEV`).
+
+The code and runtime behavior are otherwise unchanged from v0.5.0.
+
+# v0.5.0 — Experimental
+
+This release moves E-GMP vehicle information into Wireless CarPlay + Android Auto's shared CarPlay identification API. It no longer carries its own `libiap2session.so` patch, so the wireless mod owns the native identification change and this mod contributes the vehicle data through the published API.
+
+- Requires **HMG-API 1.1.0-rc.3 or newer**.
+- Requires **Wireless CarPlay + Android Auto 2.2.0-rc.4 or newer**. Wireless rc.4—not rc.3—is the first release with the shared CarPlay identification API.
+- Keeps live SOC and range updates at ten-second intervals.
+- Floors half-percent SOC readings to the whole percentage shown by Hyundai's EV display.
+- Averages auxiliary power over one-minute windows, rounds it to 25 W, and retains the last published value when samples are missing.
+- Uses the same signing identity and mod ID, so HMG-API can update an existing installation in place.
+
+The signed ZIP was built and checked off-car against the exact HMG-API rc.3 and Wireless rc.4 tags. The shared-identity release still needs an on-car installation and drive test; EV6 energy values remain copied from the Ioniq 5.
+
 # v0.4.3 — Experimental
 
 - Send vehicle status to Apple Maps every ten seconds instead of every five seconds.

@@ -1,8 +1,33 @@
-# 0.4.3 (samrum fork) — experimental
+# 0.5.2 (samrum fork) — experimental
 
-- Signed with samrum's mod key (author uuid 6e3acbe6-b49b-8948-b938-4e822bf3706d) instead of Isaac Wisdom's. HMG-API won't install official releases over this build, or this build over an official one, without uninstalling first.
-- Ioniq 5 consumption values from the Leafia trip tuning (US Ioniq 5, 2026-11-08/09 drives): reference values x0.6 for the town and mid-speed slots, x0.9 for the three highway slots (8-10, 75 mph). Capacity stays 77.4 kWh (pinned in `VehicleSource`). EV6 profile unchanged.
-- Build notes for Linux: JDK 17 (`--release 7` needs a JDK before 20), a `--java-home` whose `include/` also holds `linux/jni_md.h`, and an android.jar without `org/json` (Robolectric android-all 4.4 with `org/json/*` removed works).
+- Isaac Wisdom's v0.5.2 (identification through the wireless CarPlay mod's shared API, so it works alongside wireless-carplay-aa 2.2.0-rc.9's own identification patch), with two changes:
+- Signed with samrum's mod key (author uuid 6e3acbe6-b49b-8948-b938-4e822bf3706d) instead of Isaac Wisdom's (release.json, NEMESIS scripts, package tests). HMG-API won't install upstream releases over this build, or the reverse, without uninstalling first.
+- Ioniq 5 consumption values from the Leafia trip tuning (US Ioniq 5, 2026-11-08/09 drives): reference x0.6 for the town and mid-speed slots, x0.9 for the three highway slots, in `vehicles/hyundai/ioniq-5/profiles.json` (shared by every capacity; test fixtures updated). Other profiles unchanged.
+- Built here against HMG-API v1.1.0-rc.10 and wireless-carplay-aa v2.2.0-rc.9 sources (what the car runs), JDK 17, Robolectric android-all 4.4 without `org/json` as android.jar.
+
+# 0.5.2 — experimental
+
+- Add Hyundai Ioniq 6 (`CEEV`) profile selection with prepared 53 and 77.4 kWh variants.
+- Use an Ioniq 6-specific estimated charging curve and consumption model derived from the earlier local 74 kWh usable-energy draft, normalized to the current nominal-capacity convention.
+- Keep the existing HMG-API map, required-hook and exact native-library checks fail-closed. The new risk is limited to unvalidated Apple Maps charging, arrival-energy and charging-stop estimates after compatibility checks pass.
+- Add the 53 kWh manual capacity override and package-engine coverage for Ioniq 6 profile installation and removal.
+
+# 0.5.1 — experimental
+
+- Accept the existing Ioniq 5 (`NEEV23`, `NEEV`) and EV6 (`CVEV`) profiles without restricting the firmware region or version. A resolving HMG-API map and the exact `libiap2session.so` hash remain mandatory.
+- Make native-hash refusal logs identify the mismatched file and show its expected and actual hashes explicitly.
+- Remove the stale `libiap2client.so` hash requirement. The mod does not load, patch or call that library.
+- Add pre-generated 58, 72.6, 77.4 and 84 kWh Ioniq 5 profiles and 58, 77.4 and 84 kWh EV6 profiles. Runtime reads `BMS_EVENERGYCAPA` to select a bundled profile; it performs no on-car scaling and retries without sending EV status while the signal is unavailable, invalid or unsupported.
+- Select the nearest prepared capacity profile within ±1,000 Wh to tolerate small BMS reporting differences; reject ties and values outside the limit.
+- Add an optional battery-capacity override setting while keeping automatic BMS selection as the default.
+- Log battery-profile selection once, show unexpected capacities as red HMG-API errors, suppress identical retry noise and simplify recurring status lines.
+
+# 0.5.0 — experimental
+
+- Move the CarPlay vehicle identity contribution to Wireless CarPlay + Android Auto's shared identification API. This release no longer patches `libiap2session.so` itself, avoiding competing native identity patches.
+- Require HMG-API 1.1.0-rc.3 or newer and Wireless CarPlay + Android Auto 2.2.0-rc.4 or newer. Wireless rc.4 is the first release containing the shared identity API; HMG-API rc.3 is its required core.
+- Retain 0.4.2's Hyundai-style whole-percent SOC flooring and 0.4.3's ten-second status cadence with one-minute, 25 W-rounded auxiliary-power averages.
+- Validate the signed package off-car against the exact HMG-API rc.3 and Wireless rc.4 tags for all three supported product profiles.
 
 # 0.4.3 — experimental
 

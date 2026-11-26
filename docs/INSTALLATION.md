@@ -1,25 +1,25 @@
 # Installation through HMG-API
 
-Requires official HMG-API **1.0.0-beta.6 or newer**, a checked car map, and its enabled/applied **Wireless CarPlay + Android Auto** mod. HMG-API itself may be installed through NEMESIS. Confirm ordinary CarPlay works first. Uninstall older Leafia-based EV extensions and Leafia before migrating.
+Requires official HMG-API **1.1.0-rc.3 or newer**, a checked car map, and its enabled/applied **Wireless CarPlay + Android Auto 2.2.0-rc.4 or newer** mod. Wireless rc.4 is the first release with the shared CarPlay identification API; it requires HMG-API rc.3. HMG-API itself may be installed through NEMESIS. Confirm ordinary CarPlay works first. Uninstall older Leafia-based EV extensions and Leafia before migrating.
 
 ## USB
 
-1. Download [egmp-carplay-ev-routing-v0.4.3.zip](https://github.com/isaacwisdom/egmp-carplay-ev-routing/releases/download/v0.4.3/egmp-carplay-ev-routing-v0.4.3.zip). This single signed ZIP supports the listed Ioniq 5 and EV6 configurations. EV6 values are copied and unvalidated; both profiles use 77.4 kWh.
-2. Copy the ZIP unchanged into `HMGAPI/updates/` on a USB stick. Do not unzip it. HMG-API chooses the applicable profile at Apply using the HU’s model/region/firmware; the routing code reads one active file at `/system/etc/carplay.ev-routing/profile.json`.
-3. Open HMG-API > **Check USB updates**, select the package and install. Enable it and review **Apply changes**. Do not use **Install anyway** for an unsupported car/firmware.
+1. Download `egmp-carplay-ev-routing-v0.5.2.zip` from the v0.5.2 release. This single signed ZIP supports the Ioniq 5 (`NEEV23`, `NEEV`), Ioniq 6 (`CEEV`) and EV6 (`CVEV`) model families. Ioniq 5 includes prepared 58, 72.6, 77.4 and 84 kWh profiles; Ioniq 6 includes 53 and 77.4 kWh; EV6 includes 58, 77.4 and 84 kWh. EV6 and Ioniq 6 energy models remain unvalidated.
+2. Copy the ZIP unchanged into `HMGAPI/updates/` on a USB stick. Do not unzip it. HMG-API chooses the applicable profile at Apply using the HU’s model code; the routing code reads one active file at `/system/etc/carplay.ev-routing/profile.json`.
+3. Open HMG-API > **Check USB updates**, select the package and install. Enable it and review **Apply changes**. Do not use **Install anyway** for an unsupported model or a failed map/native compatibility check.
 4. After successful apply, remove the stick and fully reboot.
 5. Complete the [required iPhone re-pairing](#re-pair-your-iphone-required) below, then connect CarPlay and open Apple Maps.
 
-These follow the upstream [mod installation directions](https://github.com/VysseCodes/HMG-API/wiki/Installing-and-removing-mods). The wireless mod is also imported from a signed upstream ZIP in `HMGAPI/updates/`; the HMG-API NEMESIS installer does not bundle it.
+These follow the upstream [mod installation directions](https://github.com/Open-HMG/HMG-API/wiki/Installing-and-removing-mods). The wireless mod is also imported from a signed upstream ZIP in `HMGAPI/updates/`; the HMG-API NEMESIS installer does not bundle it.
 
-Our author key is not in beta6’s trusted-author list, so first import may show an unfamiliar-author warning. Expected UUID: `b45fb2d9-e6e8-83a2-bce9-cd5c40d2232d`. Updates require the same signing key. The mod ID is `egmp-carplay-ev-routing`; the download, signing key and code are shared by both vehicles.
+If our author key is not in HMG-API’s trusted-author list, first import may show an unfamiliar-author warning. Expected UUID: `b45fb2d9-e6e8-83a2-bce9-cd5c40d2232d`. Updates require the same signing key. The mod ID is `egmp-carplay-ev-routing`; the download, signing key and code are shared by both vehicles.
 
 ## Computer alternative
 
 From the source/release directory, for either supported vehicle:
 
 ```sh
-adb push dist/egmp-carplay-ev-routing-v0.4.3.zip /data/local/tmp/carplay-ev-routing.zip
+adb push dist/egmp-carplay-ev-routing-v0.5.2.zip /data/local/tmp/carplay-ev-routing.zip
 adb shell hmgapid engine install /data/local/tmp/carplay-ev-routing.zip --uuid b45fb2d9-e6e8-83a2-bce9-cd5c40d2232d
 adb shell hmgapid engine plan
 ```
