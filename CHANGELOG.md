@@ -3,6 +3,7 @@
 - Isaac Wisdom's v0.5.2 (identification through the wireless CarPlay mod's shared API, so it works alongside wireless-carplay-aa 2.2.0-rc.9's own identification patch), with two changes:
 - Signed with samrum's mod key (author uuid 6e3acbe6-b49b-8948-b938-4e822bf3706d) instead of Isaac Wisdom's (release.json, NEMESIS scripts, package tests). HMG-API won't install upstream releases over this build, or the reverse, without uninstalling first.
 - Ioniq 5 consumption values from the Leafia trip tuning (US Ioniq 5, 2026-11-08/09 drives): reference x0.6 for the town and mid-speed slots, x0.9 for the three highway slots, in `vehicles/hyundai/ioniq-5/profiles.json` (shared by every capacity; test fixtures updated). Other profiles unchanged.
+- Highway slots raised 25% after a freeway round trip at 120-128 km/h (2026-11-28: 71.6 km, CarPlay predicted 15% used, actual about 19-20%): slots 8-10 now reference x1.12 (0.2309, 0.255, 0.2906). Town/mid slots and altitude terms unchanged (11-27 town and hill legs predicted within rounding).
 - Built here against HMG-API v1.1.0-rc.10 and wireless-carplay-aa v2.2.0-rc.9 sources (what the car runs), JDK 17, Robolectric android-all 4.4 without `org/json` as android.jar.
 
 # 0.5.2 — experimental

@@ -90,9 +90,9 @@
         0.1033,
         0.1033,
         0.1099,
-        0.1847,
-        0.204,
-        0.2325
+        0.2309,
+        0.255,
+        0.2906
       ],
       "vehicle_altitude_gain_consumption_wh_per_m": 6.42,
       "vehicle_altitude_loss_consumption_wh_per_m": 4.33
