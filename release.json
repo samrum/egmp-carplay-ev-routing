@@ -2,7 +2,7 @@
   "version": "0.5.2",
   "nemesis_id": "carplay.ev-routing",
   "mod_id": "egmp-carplay-ev-routing",
-  "author_uuid": "b45fb2d9-e6e8-83a2-bce9-cd5c40d2232d",
+  "author_uuid": "6e3acbe6-b49b-8948-b938-4e822bf3706d",
   "minimum_hmgapi": "1.1.0-rc.3",
   "minimum_hmgapi_package": "1.0.99.3",
   "native_md5": {
